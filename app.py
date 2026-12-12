@@ -2,6 +2,8 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 
+from config import GROQ_MODEL
+
 try:
     from sklearn.ensemble import IsolationForest
     from sklearn.preprocessing import StandardScaler
@@ -37,7 +39,7 @@ st.set_page_config(
     layout="wide"
 )
 
-GROQ_LLM_MODEL = "moonshotai/kimi-k2-instruct-0905" 
+GROQ_LLM_MODEL = GROQ_MODEL
 LOCAL_EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5" 
 
 if 'rag_chain' not in st.session_state:

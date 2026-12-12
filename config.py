@@ -5,6 +5,12 @@ from pathlib import Path
 # Load environment variables
 load_dotenv()
 
+# Groq retires model ids from time to time (mixtral-8x7b-32768 in March 2025,
+# moonshotai/kimi-k2-instruct-0905 in April 2026), so the id can be set without editing code.
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
+GROQ_MODEL = os.getenv("GROQ_MODEL", DEFAULT_GROQ_MODEL)
+
+
 class Config:
     """Application configuration"""
     
@@ -27,13 +33,13 @@ class Config:
     
     # LLM Configuration (Free models)
     LLM_PROVIDER = "groq"  # groq, together, openai
-    LLM_MODEL = "mixtral-8x7b-32768"  # Groq's free model
+    LLM_MODEL = GROQ_MODEL  # Groq model id; set GROQ_MODEL to change it
     LLM_TEMPERATURE = 0.3
     LLM_MAX_TOKENS = 2048
     
     # Alternative free models
     FREE_MODELS = {
-        "groq": "mixtral-8x7b-32768",  # Fast and free
+        "groq": GROQ_MODEL,  # Fast and free
         "together": "mistralai/Mixtral-8x7B-Instruct-v0.1",
         "openai": "gpt-3.5-turbo",  # Limited free tier
     }
